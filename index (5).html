@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field notes — Sofia Brazda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ballet&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f2573;
+      --blue: #1e3a8a;
+      --pink: #db8ade;
+      --paper: #faf5ed;
+      --line: #c8c5db;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: white;
+      font-family: "Times New Roman", Times, serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--pink); outline-offset: 5px; }
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.2rem 4vw;
+      border-bottom: 1px solid #ffffff50;
+    }
+    .site-title {
+      font-family: "Ballet", "Times New Roman", serif;
+      font-size: clamp(2.7rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      text-decoration: none;
+    }
+    .header-nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .header-nav a {
+      padding: .55rem .8rem;
+      font-size: 1.08rem;
+      text-decoration: none;
+      background: linear-gradient(var(--pink), var(--pink)) no-repeat bottom / 100% 2px;
+      transition: background-size .3s, color .3s;
+    }
+    .header-nav a:hover { background-size: 100% 100%; color: var(--ink); }
+    .hero { display: grid; grid-template-columns: 60% 40%; min-height: min(650px, 79vh); }
+    .left-frame {
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      padding: clamp(2rem, 6vw, 6rem);
+      background-color: #343d91;
+      background-image: linear-gradient(#ffffff13 1px, transparent 1px), linear-gradient(90deg,#ffffff13 1px,transparent 1px);
+      background-size: 30px 30px;
+      overflow: hidden;
+      border-right: 1px solid #ffffff50;
+    }
+    .index-card {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: clamp(2rem, 5vw, 4rem);
+      border: 1px solid #bcb4cc;
+      box-shadow: 9px 10px 0 #db8ade, 0 18px 50px #15184b55;
+      transform: rotate(-2deg);
+      transition: transform .35s, box-shadow .35s;
+    }
+    .index-card:hover { transform: rotate(0); box-shadow: 9px 10px 0 var(--pink), 0 0 28px #ffffff60; }
+    .eyebrow, .mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: .72rem;
+      letter-spacing: .05em;
+      line-height: 1.6;
+    }
+    .eyebrow { margin: 0 0 1.4rem; text-transform: uppercase; }
+    h1 { font-size: clamp(2.7rem, 6.4vw, 5.2rem); font-weight: 400; line-height: .98; margin: 0 0 1.3rem; letter-spacing: -.045em; }
+    .dek { font-size: clamp(1.05rem, 1.9vw, 1.3rem); line-height: 1.5; max-width: 30rem; }
+    .byline { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2rem; }
+    .right-pane {
+      background: var(--blue);
+      padding: clamp(2rem, 4.5vw, 4.8rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .right-pane h2 { font-size: clamp(2rem, 3vw, 3.2rem); line-height: 1; font-weight: 400; margin: .3rem 0 1rem; }
+    .right-pane p { font-size: 1.12rem; line-height: 1.6; margin: 0 0 1.7rem; }
+    .project-menu { border-top: 1px solid #ffffff60; }
+    .project-menu a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      padding: .9rem 0;
+      font-size: 1.15rem;
+      text-decoration: none;
+      border-bottom: 1px solid #ffffff60;
+      transition: color .25s, padding .25s;
+    }
+    .project-menu a:hover { color: var(--pink); padding-left: .5rem; }
+    .project-body { background: var(--paper); color: var(--ink); padding: 4rem 5vw; }
+    .content { max-width: 920px; margin: auto; }
+    .project-section { scroll-margin-top: 2rem; padding: 2.6rem 0; border-bottom: 1px solid var(--line); }
+    .project-section:first-child { padding-top: 0; }
+    .project-section h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); font-weight: 400; margin: 0 0 1.1rem; }
+    .project-section p { font-size: 1.22rem; line-height: 1.65; max-width: 42rem; }
+    .visualization {
+      min-height: 230px;
+      padding: 2rem;
+      border: 1px dashed #8b8bad;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: #f3efe9;
+    }
+    .visualization p { font-family: "IBM Plex Mono", monospace; font-size: .83rem; line-height: 1.6; }
+    .tag { color: #563266; }
+    .outline-link { display: inline-block; border: 1px solid var(--ink); padding: .65rem 1rem; text-decoration: none; transition: background .2s, color .2s; }
+    .outline-link:hover { background: var(--ink); color: white; }
+    .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.7rem 5vw; }
+    @media (max-width: 780px) {
+      .site-header { align-items: flex-start; flex-direction: column; gap: .8rem; }
+      .header-nav a { padding: .45rem .6rem; font-size: 1rem; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .left-frame { padding: 3.5rem 7vw; border-right: 0; }
+      .right-pane { padding: 2.5rem 7vw; }
+      .index-card { transform: none; }
+      .project-body { padding: 2.5rem 7vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="site-title" href="#top">Field notes</a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#top">home</a>
+      <a href="#findings">findings</a>
+      <a href="#methodology">methodology</a>
+      <a href="#data">data</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="project-title">
+      <div class="left-frame">
+        <article class="index-card">
+          <p class="eyebrow">Foundations of Computing · 2026</p>
+          <!-- Replace this heading and introduction once you choose a project. -->
+          <h1 id="project-title">Your project title</h1>
+          <p class="dek">A data journalism project exploring a question through code, research, and analysis.</p>
+          <p class="byline mono">By Sofia Brazda<br>Columbia Journalism School</p>
+        </article>
+      </div>
+      <aside class="right-pane">
+        <h2>About the project</h2>
+        <p>The research question, data and findings will be documented here as the project develops.</p>
+        <nav class="project-menu" aria-label="Project sections">
+          <a href="#findings">What I found <span aria-hidden="true">↘</span></a>
+          <a href="#methodology">How I did it <span aria-hidden="true">↘</span></a>
+          <a href="#data">Explore the data <span aria-hidden="true">↘</span></a>
+        </nav>
+      </aside>
+    </section>
+    <div class="project-body">
+      <div class="content">
+        <section class="project-section" id="findings">
+          <h2>Findings</h2>
+          <p>Add your key findings and explain what the results reveal.</p>
+          <!-- Replace the placeholder below with your chart, map, image or iframe. -->
+          <div class="visualization"><p>Data visualization<br><span class="tag">To be added</span></p></div>
+        </section>
+        <section class="project-section" id="methodology">
+          <h2>Methodology</h2>
+          <p>Describe your data sources, the steps you took to collect and analyze the data, and any limitations.</p>
+        </section>
+        <section class="project-section" id="data">
+          <h2>Data &amp; code</h2>
+          <p>Add links to your datasets, notebooks and project repository when they are ready.</p>
+          <a class="outline-link" href="https://github.com/sofiabrazda213">My GitHub ↗</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span class="mono">Sofia Brazda · Columbia Journalism School</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
