@@ -146,83 +146,53 @@
     .sampling-note { font-size: .95rem !important; color: #50547a; }
     .data-links { display: flex; flex-wrap: wrap; gap: .75rem; }
     @media(max-width:780px) { .result-grid { grid-template-columns: 1fr; } }
+      .index-card { max-width: 660px; }
+    .index-card h1 { font-size: clamp(2.7rem, 5.5vw, 4.5rem); }
+    .index-card .dek { max-width: none; font-size: clamp(1.05rem, 1.45vw, 1.22rem); }
+    .resource-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #ffffff60; padding: 1rem 0; text-decoration: none; }
+    .resource-link:hover { color: var(--pink); }
+    .resource-link strong { font-size: 1.15rem; font-weight: normal; }
+    .resource-link small { display: block; color: #ffffffd0; font-size: .88rem; margin-top: .3rem; line-height: 1.4; }
+    .resources { border-top: 1px solid #ffffff60; }
   </style>
 </head>
 <body>
   <header class="site-header" id="top">
     <a class="site-title" href="#top">Field notes</a>
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="#top">home</a>
-      <a href="#findings">findings</a>
-      <a href="#data">data &amp; code</a>
+      <a href="#data">data</a>
     </nav>
   </header>
-  <main>
-    <section class="hero" aria-labelledby="project-title">
-      <div class="left-frame">
-        <article class="index-card">
-          <p class="eyebrow">Foundations of Computing · 2026</p>
-          <h1 id="project-title">Selling wellness</h1>
-          <p class="dek">What supplements are popular podcasters promoting? An exploratory look at advertising in clips from Huberman Lab and The Joe Rogan Experience.</p>
-          <p class="byline mono">By Sofia Brazda<br>Columbia Journalism School</p>
-        </article>
-      </div>
-      <aside class="right-pane">
-        <div class="summary-number">3</div>
-        <h2>brands in one Huberman Lab clip</h2>
-        <p>The transcript surfaced promotions for two supplement brands and one electrolyte drink mix. The sampled Joe Rogan clip returned no matches for the same search terms.</p>
-        <nav class="project-menu" aria-label="Project sections">
-          <a href="#findings">Explore the findings <span aria-hidden="true">↘</span></a>
-          <a href="#data">Data &amp; code <span aria-hidden="true">↘</span></a>
-        </nav>
-      </aside>
-    </section>
-    <div class="project-body">
-      <div class="content">
-        <section class="project-section" id="findings">
-          <h2>What was being sold?</h2>
-          <p>In a clip from Huberman Lab's September 5, 2022 episode <em>Focus Toolkit</em>, three brands emerged in the transcript. The promotions emphasized product quality, personalization and scientific framing.</p>
-          <div class="result-grid">
-            <article class="result-card">
-              <span class="mono">01 · SUPPLEMENTS</span>
-              <h3>Momentous</h3>
-              <p>Single-ingredient supplements promoted through an announced partnership, with emphasis on purity, ingredient precision and customization.</p>
-              <span class="mono">First matched brand mention: 00:17.64 into clip</span>
-            </article>
-            <article class="result-card">
-              <span class="mono">02 · NOOTROPICS</span>
-              <h3>Thesis</h3>
-              <p>Personalized nootropics marketed through sponsorship and the host's own reported experience using the products.</p>
-              <span class="mono">First matched brand mention: 01:44.12 into clip</span>
-            </article>
-            <article class="result-card">
-              <span class="mono">03 · HYDRATION</span>
-              <h3>LMNT</h3>
-              <p>Electrolyte drink mix promoted using scientific language and references to cellular function.</p>
-              <span class="mono">First matched brand mention: 03:06.68 into clip</span>
-            </article>
-          </div>
-          <p>The keyword search yielded no matches in the ten-minute Joe Rogan clip. This is a search result, not proof that the episode contained no advertising.</p>
-          <p class="sampling-note"><strong>Scope:</strong> Two short YouTube excerpts: Huberman Lab, September 5, 2022 (requested window 04:20–09:35), and The Joe Rogan Experience, November 10, 2026 (00:00–10:00). Audio was downloaded with yt-dlp, transcribed with Faster Whisper and searched for supplement and advertising terms in pandas. The excerpts differ in length, timing and publication date; these findings are not representative of either podcast as a whole. Marketing language is described, not evaluated for medical accuracy.</p>
-          <div class="data-links">
-            <a class="outline-link" href="https://www.youtube.com/watch?v=yb5zpo5WDG4">Huberman Lab episode</a>
-            <a class="outline-link" href="https://www.youtube.com/watch?v=9i5VBuUtTbg">Joe Rogan episode</a>
-          </div>
-        </section>
-        <section class="project-section" id="data">
-          <h2>Data &amp; code</h2>
-          <div class="data-links">
-            <a class="outline-link" href="findings.csv" download>Download findings (CSV) ↓</a>
-            <a class="outline-link" href="https://github.com/sofiabrazda213/projects">Project repository ↗</a>
-          </div>
-          <p class="sampling-note">The findings file summarizes identified brands and matched timestamps relative to the Huberman Lab clip. It is not a count of every advertisement in an episode.</p>
-        </section>
-      </div>
+  <main class="hero" aria-labelledby="project-title">
+    <div class="left-frame">
+      <article class="index-card">
+        <h1 id="project-title">Selling wellness</h1>
+        <p class="dek">I downloaded and transcribed excerpts from Huberman Lab and The Joe Rogan Experience using yt-dlp and Whisper. I then used Python and pandas to search the transcripts for supplement promotions, identifying Momentous, Thesis and LMNT in the Huberman Lab excerpt.</p>
+        <p class="dek">I plan to expand this project by collecting videos from more YouTube podcast channels, including Call Her Daddy and Modern Wisdom, to examine which supplements are promoted, how they are marketed and whether the same brands appear across different channels.</p>
+        <p class="byline mono">By Sofia Brazda<br>Columbia Journalism School</p>
+      </article>
     </div>
+    <aside class="right-pane" id="data" aria-labelledby="data-heading">
+      <h2 id="data-heading">Data &amp; code</h2>
+      <p>Explore the Jupyter notebook used to transcribe and search the audio, the timestamped transcript data, and the preliminary list of supplement promotions.</p>
+      <nav class="resources" aria-label="Project files">
+        <a class="resource-link" href="https://github.com/sofiabrazda213/projects/blob/main/episode-analysis.ipynb">
+          <span><strong>Jupyter notebook</strong><small>Transcription, keyword searches and CSV exports</small></span><span aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-link" href="potential_ads.csv" download>
+          <span><strong>Potential advertisements</strong><small>Transcript excerpts matching the search terms (CSV)</small></span><span aria-hidden="true">↓</span>
+        </a>
+        <a class="resource-link" href="all_transcripts.csv" download>
+          <span><strong>Transcripts</strong><small>Timestamped speech from both sampled clips (CSV)</small></span><span aria-hidden="true">↓</span>
+        </a>
+        <a class="resource-link" href="findings.csv" download>
+          <span><strong>Identified promotions</strong><small>Three brands identified in the Huberman Lab excerpt (CSV)</small></span><span aria-hidden="true">↓</span>
+        </a>
+        <a class="resource-link" href="https://github.com/sofiabrazda213/projects">
+          <span><strong>GitHub repository</strong></span><span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </aside>
   </main>
-  <footer class="site-footer">
-    <span class="mono">Sofia Brazda · Columbia Journalism School</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
 </body>
 </html>
