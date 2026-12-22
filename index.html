@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Field notes — Sofia Brazda</title>
+  <title>Selling wellness — Sofia Brazda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -138,6 +138,14 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
+      .result-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin: 2rem 0; }
+    .result-card { padding: 1.3rem; border: 1px solid var(--line); border-top: 4px solid var(--pink); }
+    .result-card h3 { font-weight: 400; font-size: 1.75rem; margin: .35rem 0; }
+    .result-card p { font-size: 1.05rem; line-height: 1.5; margin: .6rem 0; }
+    .summary-number { color: var(--pink); font-size: clamp(3rem, 6vw, 5rem); line-height: 1; margin-bottom: .2rem; }
+    .sampling-note { font-size: .95rem !important; color: #50547a; }
+    .data-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    @media(max-width:780px) { .result-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -146,8 +154,7 @@
     <nav class="header-nav" aria-label="Main navigation">
       <a href="#top">home</a>
       <a href="#findings">findings</a>
-      <a href="#methodology">methodology</a>
-      <a href="#data">data</a>
+      <a href="#data">data &amp; code</a>
     </nav>
   </header>
   <main>
@@ -155,38 +162,60 @@
       <div class="left-frame">
         <article class="index-card">
           <p class="eyebrow">Foundations of Computing · 2026</p>
-          <!-- Replace this heading and introduction once you choose a project. -->
-          <h1 id="project-title">Your project title</h1>
-          <p class="dek">A data journalism project exploring a question through code, research, and analysis.</p>
+          <h1 id="project-title">Selling wellness</h1>
+          <p class="dek">What supplements are popular podcasters promoting? An exploratory look at advertising in clips from Huberman Lab and The Joe Rogan Experience.</p>
           <p class="byline mono">By Sofia Brazda<br>Columbia Journalism School</p>
         </article>
       </div>
       <aside class="right-pane">
-        <h2>About the project</h2>
-        <p>The research question, data and findings will be documented here as the project develops.</p>
+        <div class="summary-number">3</div>
+        <h2>brands in one Huberman Lab clip</h2>
+        <p>The transcript surfaced promotions for two supplement brands and one electrolyte drink mix. The sampled Joe Rogan clip returned no matches for the same search terms.</p>
         <nav class="project-menu" aria-label="Project sections">
-          <a href="#findings">What I found <span aria-hidden="true">↘</span></a>
-          <a href="#methodology">How I did it <span aria-hidden="true">↘</span></a>
-          <a href="#data">Explore the data <span aria-hidden="true">↘</span></a>
+          <a href="#findings">Explore the findings <span aria-hidden="true">↘</span></a>
+          <a href="#data">Data &amp; code <span aria-hidden="true">↘</span></a>
         </nav>
       </aside>
     </section>
     <div class="project-body">
       <div class="content">
         <section class="project-section" id="findings">
-          <h2>Findings</h2>
-          <p>Add your key findings and explain what the results reveal.</p>
-          <!-- Replace the placeholder below with your chart, map, image or iframe. -->
-          <div class="visualization"><p>Data visualization<br><span class="tag">To be added</span></p></div>
-        </section>
-        <section class="project-section" id="methodology">
-          <h2>Methodology</h2>
-          <p>Describe your data sources, the steps you took to collect and analyze the data, and any limitations.</p>
+          <h2>What was being sold?</h2>
+          <p>In a clip from Huberman Lab's September 5, 2022 episode <em>Focus Toolkit</em>, three brands emerged in the transcript. The promotions emphasized product quality, personalization and scientific framing.</p>
+          <div class="result-grid">
+            <article class="result-card">
+              <span class="mono">01 · SUPPLEMENTS</span>
+              <h3>Momentous</h3>
+              <p>Single-ingredient supplements promoted through an announced partnership, with emphasis on purity, ingredient precision and customization.</p>
+              <span class="mono">First matched brand mention: 00:17.64 into clip</span>
+            </article>
+            <article class="result-card">
+              <span class="mono">02 · NOOTROPICS</span>
+              <h3>Thesis</h3>
+              <p>Personalized nootropics marketed through sponsorship and the host's own reported experience using the products.</p>
+              <span class="mono">First matched brand mention: 01:44.12 into clip</span>
+            </article>
+            <article class="result-card">
+              <span class="mono">03 · HYDRATION</span>
+              <h3>LMNT</h3>
+              <p>Electrolyte drink mix promoted using scientific language and references to cellular function.</p>
+              <span class="mono">First matched brand mention: 03:06.68 into clip</span>
+            </article>
+          </div>
+          <p>The keyword search yielded no matches in the ten-minute Joe Rogan clip. This is a search result, not proof that the episode contained no advertising.</p>
+          <p class="sampling-note"><strong>Scope:</strong> Two short YouTube excerpts: Huberman Lab, September 5, 2022 (requested window 04:20–09:35), and The Joe Rogan Experience, November 10, 2026 (00:00–10:00). Audio was downloaded with yt-dlp, transcribed with Faster Whisper and searched for supplement and advertising terms in pandas. The excerpts differ in length, timing and publication date; these findings are not representative of either podcast as a whole. Marketing language is described, not evaluated for medical accuracy.</p>
+          <div class="data-links">
+            <a class="outline-link" href="https://www.youtube.com/watch?v=yb5zpo5WDG4">Huberman Lab episode</a>
+            <a class="outline-link" href="https://www.youtube.com/watch?v=9i5VBuUtTbg">Joe Rogan episode</a>
+          </div>
         </section>
         <section class="project-section" id="data">
           <h2>Data &amp; code</h2>
-          <p>Add links to your datasets, notebooks and project repository when they are ready.</p>
-          <a class="outline-link" href="https://github.com/sofiabrazda213">My GitHub ↗</a>
+          <div class="data-links">
+            <a class="outline-link" href="findings.csv" download>Download findings (CSV) ↓</a>
+            <a class="outline-link" href="https://github.com/sofiabrazda213/projects">Project repository ↗</a>
+          </div>
+          <p class="sampling-note">The findings file summarizes identified brands and matched timestamps relative to the Huberman Lab clip. It is not a count of every advertisement in an episode.</p>
         </section>
       </div>
     </div>
